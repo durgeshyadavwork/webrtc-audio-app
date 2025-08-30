@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Audio Test</title>
+</head>
+<body>
+    <h2>Simple Audio Test</h2>
+    <button onclick="testAudio()">Test Microphone</button>
+    <div id="status"></div>
+    
+    <script>
+    async function testAudio() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            document.getElementById('status').textContent = 'Microphone working!';
+            
+            // Create audio context for visualization
+            const audioContext = new AudioContext();
+            const analyser = audioContext.createAnalyser();
+            const source = audioContext.createMediaStreamSource(stream);
+            source.connect(analyser);
+            
+            console.log('Audio test successful');
+        } catch (error) {
+            document.getElementById('status').textContent = 'Error: ' + error.message;
+            console.error('Audio test failed:', error);
+        }
+    }
+    </script>
+</body>
+</html>
